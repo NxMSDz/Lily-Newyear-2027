@@ -19,8 +19,9 @@
     <section class="card" id="mainCard">
       <div class="pill-badge" id="badgeText">NEW YEAR 2027 • LILY OF THE VALLEY</div>
 
-      <!-- กรอบภาพช่อดอกลิลลี่ออฟเดอะวัลเลย์ (SVG แอนิเมชัน ไม่ต้องโหลดไฟล์รูปแยก) -->
+      <!-- กรอบภาพช่อดอกลิลลี่ออฟเดอะวัลเลย์ และภาพขยับเมื่อกดตกลง -->
       <div class="art-frame" id="artFrame">
+        <!-- ภาพหน้าคำถาม: ช่อดอกลิลลี่ออฟเดอะวัลเลย์ -->
         <svg
           class="lily-svg"
           id="lilySvg"
@@ -143,6 +144,278 @@
               <path d="M-4 8 L-16 32 L-8 28 L-3 33 L-1 8 Z" fill="url(#ribbonGrad)" stroke="#d6bea0" stroke-width="1" />
               <path d="M4 8 L16 32 L8 28 L3 33 L1 8 Z" fill="url(#ribbonGrad)" stroke="#d6bea0" stroke-width="1" />
               <rect x="-6.5" y="-1" width="13" height="10" rx="4.5" fill="#fffaf3" stroke="#d6bea0" stroke-width="1.1" />
+            </g>
+          </g>
+        </svg>
+
+        <!-- ภาพเมื่อกดตกลง: ผช.ใส่สูทใส่แว่นยิ้มยื่นดอกลิลลี่ออฟเดอะวัลเลย์ -->
+        <svg
+          class="lily-svg boy-give-svg"
+          id="boyGiveLilySvg"
+          viewBox="0 0 260 220"
+          role="img"
+          aria-label="ผู้ชายใส่สูทใส่แว่นยิ้มยื่นดอกลิลลี่ออฟเดอะวัลเลย์ให้"
+        >
+          <defs>
+            <clipPath id="b-clip">
+              <rect x="0" y="0" width="260" height="220" />
+            </clipPath>
+            <radialGradient id="b-halo" cx="50%" cy="52%" r="48%">
+              <stop offset="0%" stop-color="#fffdf8" stop-opacity="0.96" />
+              <stop offset="68%" stop-color="#ebf3ea" stop-opacity="0.48" />
+              <stop offset="100%" stop-color="#ebf3ea" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="b-skin" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#fff2e8" />
+              <stop offset="100%" stop-color="#f7dac6" />
+            </linearGradient>
+            <linearGradient id="b-suit" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#384658" />
+              <stop offset="100%" stop-color="#222b36" />
+            </linearGradient>
+            <linearGradient id="b-tie" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#7fa385" />
+              <stop offset="100%" stop-color="#527258" />
+            </linearGradient>
+            <linearGradient id="b-lens" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.34" />
+              <stop offset="55%" stop-color="#eef5f9" stop-opacity="0.14" />
+              <stop offset="100%" stop-color="#ffffff" stop-opacity="0.22" />
+            </linearGradient>
+            <linearGradient id="b-leafL" x1="0%" y1="100%" x2="80%" y2="0%">
+              <stop offset="0%" stop-color="#56765f" />
+              <stop offset="60%" stop-color="#7c9f82" />
+              <stop offset="100%" stop-color="#a5bfa5" />
+            </linearGradient>
+            <linearGradient id="b-leafR" x1="100%" y1="100%" x2="20%" y2="0%">
+              <stop offset="0%" stop-color="#4e6c56" />
+              <stop offset="60%" stop-color="#729678" />
+              <stop offset="100%" stop-color="#9cb99e" />
+            </linearGradient>
+            <linearGradient id="b-bell" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f3f5ee" />
+              <stop offset="48%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#f1ebdf" />
+            </linearGradient>
+            <linearGradient id="b-ribbon" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f6e6d7" />
+              <stop offset="50%" stop-color="#fffaf3" />
+              <stop offset="100%" stop-color="#ddc6aa" />
+            </linearGradient>
+          </defs>
+
+          <g clip-path="url(#b-clip)">
+            <circle cx="132" cy="118" r="96" fill="url(#b-halo)" />
+
+            <!-- หัวใจและประกายวิบวับ -->
+            <g class="boy-hearts">
+              <path
+                class="boy-heart h1"
+                transform="translate(54, 78) scale(0.95)"
+                d="M0 4 C-4 0,-8 -3.5,-6 -7 C-4.5 -9.5,-1 -9,0 -6 C1 -9,4.5 -9.5,6 -7 C8 -3.5,4 0,0 4 Z"
+                fill="#e79ca0"
+              />
+              <path
+                class="boy-heart h2"
+                transform="translate(174, 46) scale(0.75)"
+                d="M0 4 C-4 0,-8 -3.5,-6 -7 C-4.5 -9.5,-1 -9,0 -6 C1 -9,4.5 -9.5,6 -7 C8 -3.5,4 0,0 4 Z"
+                fill="#eab1b3"
+              />
+              <path
+                class="boy-heart h3"
+                transform="translate(226, 152) scale(0.68)"
+                d="M0 4 C-4 0,-8 -3.5,-6 -7 C-4.5 -9.5,-1 -9,0 -6 C1 -9,4.5 -9.5,6 -7 C8 -3.5,4 0,0 4 Z"
+                fill="#e5a6a8"
+              />
+            </g>
+
+            <g class="sparkles">
+              <path class="sparkle s1" d="M62 122 L64 127 L69 129 L64 131 L62 136 L60 131 L55 129 L60 127 Z" fill="#d8b982" />
+              <path class="sparkle s2" d="M230 70 L231.8 74.2 L236 76 L231.8 77.8 L230 82 L228.2 77.8 L224 76 L228.2 74.2 Z" fill="#d8b982" />
+              <path class="sparkle s3" d="M162 56 L163.5 59.5 L167 61 L163.5 62.5 L162 66 L160.5 62.5 L157 61 L160.5 59.5 Z" fill="#c9ae7a" />
+              <circle class="sparkle s4" cx="46" cy="150" r="2.1" fill="#d8b982" />
+              <circle class="sparkle s2" cx="238" cy="118" r="1.9" fill="#d8b982" />
+            </g>
+
+            <!-- ลำตัวและชุดสูท -->
+            <g class="boy-body">
+              <path
+                d="M63 224 L66 168 C67 154,78 144,96 140 L132 140 C150 144,161 154,162 168 L165 224 Z"
+                fill="url(#b-suit)"
+              />
+              <path d="M79 169 C76 187,75 206,76 224" fill="none" stroke="#1b232d" stroke-width="2" opacity="0.55" />
+
+              <!-- เชิ้ตขาวด้านใน -->
+              <path d="M98 139 L114 180 L130 139 Z" fill="#ffffff" />
+
+              <!-- คอ -->
+              <rect x="105" y="124" width="18" height="22" rx="6" fill="#f3d2be" />
+              <ellipse cx="114" cy="131" rx="9.5" ry="4.5" fill="#e2bda7" opacity="0.68" />
+
+              <!-- ปกเสื้อเชิ้ต -->
+              <path d="M103 136 L114 148 L106 155 L95 141 Z" fill="#f8fafc" stroke="#dce2e8" stroke-width="0.9" />
+              <path d="M125 136 L114 148 L122 155 L133 141 Z" fill="#f8fafc" stroke="#dce2e8" stroke-width="0.9" />
+
+              <!-- เนกไทสีเขียวเซจ -->
+              <path d="M110 146 L118 146 L116.5 153 L111.5 153 Z" fill="#58795e" />
+              <path d="M111.5 153 L116.5 153 L119 178 L114 186 L109 178 Z" fill="url(#b-tie)" />
+
+              <!-- ปกสูทซ้าย-ขวา -->
+              <path d="M98 139 L87 151 L94 156 L88 163 L114 189 L102 153 Z" fill="#2c3847" stroke="#1d2630" stroke-width="0.9" />
+              <path d="M130 139 L141 151 L134 156 L140 163 L114 189 L126 153 Z" fill="#2c3847" stroke="#1d2630" stroke-width="0.9" />
+
+              <!-- กระดุมสูทและแนวสาบ -->
+              <path d="M114 189 L114 224" stroke="#1b232d" stroke-width="1.3" />
+              <circle cx="114" cy="200" r="3" fill="#1e2731" stroke="#48586b" stroke-width="0.9" />
+
+              <!-- ผ้าเช็ดหน้าสูทสีขาวครีม -->
+              <path d="M132 177 L136 169 L140 173 L143 170 L144 177 Z" fill="#fffdf8" stroke="#d5ddd3" stroke-width="0.7" />
+              <path d="M130 177 L146 177" stroke="#1b232d" stroke-width="1.5" stroke-linecap="round" />
+
+              <!-- ส่วนหัว -->
+              <g class="boy-head">
+                <path
+                  d="M72 95 C68 62,92 43,114 43 C136 43,160 62,156 95 C154 111,146 118,142 120 L86 120 C82 118,74 111,72 95 Z"
+                  fill="#27242b"
+                />
+
+                <!-- หู -->
+                <ellipse cx="77" cy="96" rx="5.5" ry="8" fill="#f3d2be" />
+                <path d="M76 93 C74.5 95,74.5 98,77 99" fill="none" stroke="#dcb39b" stroke-width="1.1" stroke-linecap="round" />
+                <ellipse cx="151" cy="96" rx="5.5" ry="8" fill="#f3d2be" />
+                <path d="M152 93 C153.5 95,153.5 98,151 99" fill="none" stroke="#dcb39b" stroke-width="1.1" stroke-linecap="round" />
+
+                <!-- ใบหน้า -->
+                <path
+                  d="M78 88 C78 62,150 62,150 88 C150 114,136 132,114 132 C92 132,78 114,78 88 Z"
+                  fill="url(#b-skin)"
+                />
+
+                <!-- แก้มแดงขี้อาย -->
+                <g class="boy-blush">
+                  <ellipse cx="89" cy="108.5" rx="8.5" ry="4.5" fill="#ee9aa0" />
+                  <ellipse cx="139" cy="108.5" rx="8.5" ry="4.5" fill="#ee9aa0" />
+                  <path d="M85 110 L87 107 M89.5 110.5 L91.5 107.5 M135 110 L137 107 M139.5 110.5 L141.5 107.5" stroke="#e47c85" stroke-width="0.9" stroke-linecap="round" opacity="0.5" />
+                </g>
+
+                <!-- คิ้ว -->
+                <path d="M88 79 Q96 75.5,105 78.5" fill="none" stroke="#302b33" stroke-width="2" stroke-linecap="round" />
+                <path d="M123 78.5 Q132 75.5,140 79" fill="none" stroke="#302b33" stroke-width="2" stroke-linecap="round" />
+
+                <!-- ตาขีดยิ้มหวาน -->
+                <g class="boy-eyes">
+                  <path d="M90 96.5 Q97 89.5,104 96.5" fill="none" stroke="#241f26" stroke-width="2.7" stroke-linecap="round" />
+                  <path d="M124 96.5 Q131 89.5,138 96.5" fill="none" stroke="#241f26" stroke-width="2.7" stroke-linecap="round" />
+                </g>
+
+                <!-- แว่นตา -->
+                <g class="boy-glasses">
+                  <rect x="84" y="84" width="26" height="21" rx="7" fill="url(#b-lens)" stroke="#313038" stroke-width="2" />
+                  <rect x="118" y="84" width="26" height="21" rx="7" fill="url(#b-lens)" stroke="#313038" stroke-width="2" />
+                  <path d="M110 92.5 Q114 90,118 92.5" fill="none" stroke="#313038" stroke-width="2" stroke-linecap="round" />
+                  <path d="M84 91 L78 92.5 M144 91 L150 92.5" stroke="#313038" stroke-width="1.9" stroke-linecap="round" />
+                  <path d="M89.5 101.5 L98.5 86.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.38" />
+                  <path d="M123.5 101.5 L132.5 86.5" stroke="#ffffff" stroke-width="2.2" stroke-linecap="round" opacity="0.38" />
+                </g>
+
+                <!-- จมูกและรอยยิ้ม -->
+                <path d="M114 102 Q116 106,113 107.5" fill="none" stroke="#ce9e86" stroke-width="1.5" stroke-linecap="round" />
+                <path d="M106.5 114.5 Q114 122,121.5 114.5" fill="none" stroke="#b66f65" stroke-width="2.2" stroke-linecap="round" />
+
+                <!-- ทรงผมหน้าม้าแสกนุ่ม ๆ สไตล์ตี๋ -->
+                <path
+                  d="M74 91 C72 60,91 45,114 45 C139 45,156 61,154 91 C151 82,146 73,141 69 C139 74,134 78,129 80 C127 74,123 68,116 65 C117 72,113 78,106 81 C107 76,106 72,104 69 C98 76,92 79,86 81 C85 77,84 74,83 72 C79 78,76 85,74 91 Z"
+                  fill="#2d2931"
+                />
+                <path d="M91 57 C100 51.5,111 51,119 52" fill="none" stroke="#534c58" stroke-width="2.8" stroke-linecap="round" opacity="0.48" />
+                <path d="M127 55 C134 57,139 61,142 66" fill="none" stroke="#534c58" stroke-width="2.2" stroke-linecap="round" opacity="0.4" />
+              </g>
+            </g>
+
+            <!-- แขน+มือที่กำลังยื่นช่อดอกลิลลี่ออฟเดอะวัลเลย์ -->
+            <g class="offer-group">
+              <path
+                d="M149 152 C160 156,170 156,181 154 L180 175 C168 178,158 180,148 178 Z"
+                fill="url(#b-suit)"
+                stroke="#1d2630"
+                stroke-width="0.9"
+              />
+              <path d="M179 154 L186 154 L185 174 L178 175 Z" fill="#ffffff" stroke="#d5dde4" stroke-width="0.9" />
+              <ellipse cx="192" cy="164" rx="9.5" ry="10.5" fill="#f0c7b0" />
+
+              <!-- ช่อดอกลิลลี่ออฟเดอะวัลเลย์ -->
+              <g class="offered-bouquet">
+                <path d="M190 164 C176 146,162 120,167 88 C177 108,186 134,192 162 Z" fill="url(#b-leafL)" />
+                <path d="M194 164 C210 146,226 122,224 90 C212 110,202 136,194 162 Z" fill="url(#b-leafR)" />
+                <path d="M192 164 C188 136,190 106,198 74 C204 106,202 136,192 164 Z" fill="#6f9376" opacity="0.9" />
+
+                <path d="M189 172 L187 190 M192 172 L192 192 M195 172 L197 190" fill="none" stroke="#57785d" stroke-width="2.2" stroke-linecap="round" />
+
+                <path d="M191 164 C185 134,180 102,177 75 C175 68,172 65,167 66" fill="none" stroke="#5c7e62" stroke-width="2.2" stroke-linecap="round" />
+                <path d="M193 164 C198 130,204 94,211 66 C213 59,218 56,224 58" fill="none" stroke="#55775c" stroke-width="2.3" stroke-linecap="round" />
+                <path d="M194 164 C204 140,216 118,227 98 C231 91,236 88,241 90" fill="none" stroke="#618468" stroke-width="2" stroke-linecap="round" />
+
+                <!-- ก้านซ้าย -->
+                <path d="M183 118 L176 118 M179 98 L171 98 M176 79 L167 79" fill="none" stroke="#66876b" stroke-width="1.3" stroke-linecap="round" />
+                <g transform="translate(176, 118) rotate(14)">
+                  <path d="M0 0 C-5.8 0.8,-8.4 6.5,-7.5 11.8 C-4.8 9.8,-2.5 11.8,0 10 C2.5 11.8,4.8 9.8,7.5 11.8 C8.4 6.5,5.8 0.8,0 0 Z" fill="url(#b-bell)" stroke="#d5dbd0" stroke-width="0.95" />
+                  <circle cx="0" cy="9.8" r="1.2" fill="#dfbe7e" />
+                </g>
+                <g transform="translate(171, 98) rotate(16)">
+                  <path d="M0 0 C-5.2 0.7,-7.6 5.9,-6.8 10.6 C-4.4 8.8,-2.2 10.6,0 9 C2.2 10.6,4.4 8.8,6.8 10.6 C7.6 5.9,5.2 0.7,0 0 Z" fill="url(#b-bell)" stroke="#d5dbd0" stroke-width="0.9" />
+                  <circle cx="0" cy="8.8" r="1.1" fill="#dfbe7e" />
+                </g>
+                <g transform="translate(167, 79) rotate(18)">
+                  <path d="M0 0 C-4.5 0.6,-6.6 5.2,-5.8 9.2 C-3.8 7.6,-1.9 9.2,0 7.8 C1.9 9.2,3.8 7.6,5.8 9.2 C6.6 5.2,4.5 0.6,0 0 Z" fill="url(#b-bell)" stroke="#d5dbd0" stroke-width="0.85" />
+                </g>
+                <g transform="translate(166, 66) rotate(22)">
+                  <path d="M0 0 C-3.6 0.5,-5.2 4.2,-4.6 7.4 C-3 6.2,-1.5 7.4,0 6.3 C1.5 7.4,3 6.2,4.6 7.4 C5.2 4.2,3.6 0.5,0 0 Z" fill="url(#b-bell)" stroke="#d5dbd0" stroke-width="0.8" />
+                </g>
+
+                <!-- ก้านกลาง -->
+                <path d="M201 108 L206 108 M206 88 L211 88 M211 70 L217 70" fill="none" stroke="#66876b" stroke-width="1.3" stroke-linecap="round" />
+                <g transform="translate(206, 108) rotate(-14)">
+                  <path d="M0 0 C-6 0.8,-8.8 6.8,-7.9 12.2 C-5.1 10.2,-2.6 12.2,0 10.4 C2.6 12.2,5.1 10.2,7.9 12.2 C8.8 6.8,6 0.8,0 0 Z" fill="url(#b-bell)" stroke="#d5dbd0" stroke-width="0.95" />
+                  <circle cx="0" cy="10.2" r="1.2" fill="#dfbe7e" />
+                </g>
+                <g transform="translate(211, 88) rotate(-16)">
+                  <path d="M0 0 C-5.3 0.7,-7.6 6,-6.8 10.8 C-4.4 9,-2.2 10.8,0 9.1 C2.2 10.8,4.4 9,6.8 10.8 C7.6 6,5.3 0.7,0 0 Z" fill="url(#b-bell)" stroke="#d5dbd0" stroke-width="0.9" />
+                  <circle cx="0" cy="8.9" r="1.1" fill="#dfbe7e" />
+                </g>
+                <g transform="translate(217, 70) rotate(-18)">
+                  <path d="M0 0 C-4.5 0.6,-6.5 5.2,-5.8 9.2 C-3.8 7.6,-1.9 9.2,0 7.8 C1.9 9.2,3.8 7.6,5.8 9.2 C6.5 5.2,4.5 0.6,0 0 Z" fill="url(#b-bell)" stroke="#d5dbd0" stroke-width="0.85" />
+                </g>
+                <g transform="translate(223, 59) rotate(-22)">
+                  <path d="M0 0 C-3.6 0.5,-5.2 4.2,-4.6 7.4 C-3 6.2,-1.5 7.4,0 6.3 C1.5 7.4,3 6.2,4.6 7.4 C5.2 4.2,3.6 0.5,0 0 Z" fill="url(#b-bell)" stroke="#d5dbd0" stroke-width="0.8" />
+                </g>
+
+                <!-- ก้านขวา -->
+                <path d="M218 118 L224 118 M226 102 L232 102" fill="none" stroke="#66876b" stroke-width="1.2" stroke-linecap="round" />
+                <g transform="translate(224, 118) rotate(-16)">
+                  <path d="M0 0 C-5.2 0.7,-7.5 5.9,-6.7 10.5 C-4.3 8.8,-2.2 10.5,0 8.9 C2.2 10.5,4.3 8.8,6.7 10.5 C7.5 5.9,5.2 0.7,0 0 Z" fill="url(#b-bell)" stroke="#d5dbd0" stroke-width="0.9" />
+                  <circle cx="0" cy="8.6" r="1" fill="#dfbe7e" />
+                </g>
+                <g transform="translate(232, 102) rotate(-20)">
+                  <path d="M0 0 C-4.4 0.6,-6.4 5,-5.6 9 C-3.6 7.5,-1.8 9,0 7.6 C1.8 9,3.6 7.5,5.6 9 C6.4 5,4.4 0.6,0 0 Z" fill="url(#b-bell)" stroke="#d5dbd0" stroke-width="0.85" />
+                </g>
+
+                <!-- โบว์ผูกช่อ -->
+                <g transform="translate(192, 147)">
+                  <path d="M0 3 C-12 -8,-23 -1,-17 8 C-13 13,-5 7,0 3 Z" fill="url(#b-ribbon)" stroke="#d6bea0" stroke-width="0.95" />
+                  <path d="M0 3 C12 -8,23 -1,17 8 C13 13,5 7,0 3 Z" fill="url(#b-ribbon)" stroke="#d6bea0" stroke-width="0.95" />
+                  <path d="M-3 8 L-12 42 L-6 39 L-2 43 L0 8 Z" fill="url(#b-ribbon)" stroke="#d6bea0" stroke-width="0.85" />
+                  <path d="M3 8 L12 42 L6 39 L2 43 L0 8 Z" fill="url(#b-ribbon)" stroke="#d6bea0" stroke-width="0.85" />
+                  <rect x="-4.8" y="-1" width="9.6" height="7.5" rx="3.5" fill="#fffaf3" stroke="#d6bea0" stroke-width="0.95" />
+                </g>
+              </g>
+
+              <!-- นิ้วมือจับช่อดอกไม้ -->
+              <g fill="#f8dbc8" stroke="#dfaf95" stroke-width="0.9">
+                <rect x="184" y="155" width="14" height="6.2" rx="3.1" />
+                <rect x="184.5" y="161" width="14.5" height="6.2" rx="3.1" />
+                <rect x="185" y="167" width="13.5" height="6" rx="3" />
+                <ellipse cx="185.5" cy="156.5" rx="3.8" ry="5.5" transform="rotate(-24 185.5 156.5)" />
+              </g>
             </g>
           </g>
         </svg>
