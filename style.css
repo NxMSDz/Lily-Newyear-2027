@@ -149,6 +149,8 @@ body {
   background: linear-gradient(180deg, #fffdf8 0%, #eef5ec 100%);
   border-color: rgba(201, 169, 115, 0.45);
   box-shadow: 0 10px 28px rgba(201, 169, 115, 0.22), inset 0 2px 12px rgba(255, 255, 255, 0.9);
+  padding-bottom: 0;
+  overflow: hidden;
   transform: scale(1.03);
 }
 
@@ -159,16 +161,13 @@ body {
 }
 
 .bouquet-sway {
+  transform-box: view-box;
   transform-origin: 130px 190px;
   animation: gentleSway 4.8s ease-in-out infinite;
 }
 
 .art-frame.is-shy .bouquet-sway {
   animation: shyWiggle 0.45s ease;
-}
-
-.art-frame.is-bloom .bouquet-sway {
-  animation: bloomPulse 2.8s ease-in-out infinite;
 }
 
 @keyframes gentleSway {
@@ -182,11 +181,6 @@ body {
   55% { transform: rotate(4deg); }
   80% { transform: rotate(-2deg); }
   100% { transform: rotate(0deg); }
-}
-
-@keyframes bloomPulse {
-  0%, 100% { transform: scale(1) rotate(-1deg); }
-  50% { transform: scale(1.04) rotate(1deg); }
 }
 
 .sparkle {
@@ -395,6 +389,93 @@ body {
 .toast.show {
   opacity: 1;
   transform: translateX(-50%) translateY(0);
+}
+
+/* ===== สลับภาพเป็น ผช.ใส่สูทใส่แว่นยื่นดอกลิลลี่ เมื่อกดตกลง ===== */
+.boy-give-svg {
+  display: none;
+  overflow: hidden;
+}
+
+.art-frame.is-bloom #lilySvg {
+  display: none;
+}
+
+.art-frame.is-bloom #boyGiveLilySvg {
+  display: block;
+  animation: boyPopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.boy-body {
+  transform-box: view-box;
+  transform-origin: 114px 220px;
+  animation: boyBreathe 3.4s ease-in-out infinite;
+}
+
+.boy-head {
+  transform-box: view-box;
+  transform-origin: 114px 130px;
+  animation: boyHeadTilt 4s ease-in-out infinite;
+}
+
+.boy-blush {
+  animation: blushGlow 3.2s ease-in-out infinite;
+}
+
+.offer-group {
+  transform-box: view-box;
+  transform-origin: 150px 164px;
+  animation: boyOfferFlower 2.9s ease-in-out infinite;
+}
+
+.boy-heart {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: heartFloat 3s ease-in-out infinite;
+}
+.boy-heart.h2 { animation-delay: 0.9s; }
+.boy-heart.h3 { animation-delay: 1.7s; }
+
+@keyframes boyPopIn {
+  from {
+    opacity: 0;
+    transform: scale(0.88) translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes boyBreathe {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-2.5px); }
+}
+
+@keyframes boyHeadTilt {
+  0%, 100% { transform: rotate(-1.6deg); }
+  50% { transform: rotate(2deg); }
+}
+
+@keyframes blushGlow {
+  0%, 100% { opacity: 0.42; }
+  50% { opacity: 0.72; }
+}
+
+@keyframes boyOfferFlower {
+  0%, 100% { transform: rotate(-2deg) translate(0, 0); }
+  50% { transform: rotate(2.6deg) translate(3px, -3px); }
+}
+
+@keyframes heartFloat {
+  0%, 100% {
+    transform: translateY(0) scale(0.95);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translateY(-8px) scale(1.12);
+    opacity: 1;
+  }
 }
 
 @media (max-width: 420px) {
