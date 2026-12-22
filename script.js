@@ -52,7 +52,7 @@ const CONFIG = {
   ],
 
   // ข้อความหน้าฉลองเมื่อกดตกลง
-  successTitle: "เย้! เด็กตกลงแล้วว 🤍",
+  successTitle: "เย้! เด็กตกลงแล้ว 🤍",
   successMessage:
     "สวัสดีปีใหม่ 2027 นะคะน้องออม ตั้งแต่วันนี้เป็นต้นไป พี่จะตั้งใจดูแลและใส่ใจหนูให้ดีที่สุดเหมือนดอกลิลลี่ออฟเดอะวัลเลย์ที่หนูชอบเลย",
   copyChatTemplate: "ตกลงเป็นแฟนกับพี่แล้ว พี่ไม่ให้หนีไปไหนแล้วนะคะ 🤍 (Happy Newyear NaKa)",
@@ -64,7 +64,7 @@ const CONFIG = {
   // วาง URL ของ Formspree เช่น "https://formspree.io/f/xxxxxxxx"
   formspreeEndpoint: "",
 
-  // วาง URL ของ Discord Webhook (ใช้เมื่อเว็บไม่เปิดซอร์สสาธารณะบน GitHub)
+  // วาง URL ของ Discord Webhook (อย่าใส่ทิ้งไว้บน GitHub Public Repo)
   discordWebhookUrl: ""
 };
 
@@ -129,38 +129,43 @@ function showToast(msg) {
   toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2600);
 }
 
-/* สร้างกลีบดอกไม้และประกายไฟลอยเบา ๆ */
-function spawnAmbientPetals(count = 14) {
+/* สร้างดอกลิลลี่ออฟเดอะวัลเลย์ลอยหล่นเบา ๆ เป็นพื้นหลัง */
+function spawnAmbientPetals(count = 11) {
   for (let i = 0; i < count; i++) {
     const p = document.createElement("span");
-    const isGold = i % 4 === 0;
-    p.className = isGold ? "petal gold" : "petal";
-    const size = isGold ? 5 + Math.random() * 4 : 9 + Math.random() * 8;
+    const isSprig = i % 3 === 0;
+    p.className = isSprig ? "petal sprig" : "petal";
+    const size = isSprig ? 28 + Math.random() * 10 : 16 + Math.random() * 9;
+    const rot = (Math.random() > 0.5 ? 1 : -1) * (18 + Math.random() * 28);
     p.style.left = `${Math.random() * 100}%`;
     p.style.setProperty("--size", `${size}px`);
-    p.style.setProperty("--dur", `${9 + Math.random() * 8}s`);
-    p.style.setProperty("--delay", `${-Math.random() * 12}s`);
-    p.style.setProperty("--drift", `${(Math.random() - 0.5) * 140}px`);
-    p.style.setProperty("--max-op", `${isGold ? 0.55 : 0.72}`);
+    p.style.setProperty("--dur", `${12 + Math.random() * 8}s`);
+    p.style.setProperty("--delay", `${-Math.random() * 14}s`);
+    p.style.setProperty("--drift", `${(Math.random() - 0.5) * 120}px`);
+    p.style.setProperty("--rot", `${rot}deg`);
+    p.style.setProperty("--max-op", `${isSprig ? 0.58 : 0.68}`);
     el.petalsLayer.appendChild(p);
   }
 }
 
-/* โปรยกลีบดอกลิลลี่ฉลองเมื่อกดตกลง */
-function burstCelebrationPetals(count = 32) {
+/* โปรยดอกลิลลี่ออฟเดอะวัลเลย์ฉลองเมื่อกดตกลง */
+function burstCelebrationPetals(count = 34) {
   for (let i = 0; i < count; i++) {
     const p = document.createElement("span");
-    const isGold = i % 3 === 0;
-    p.className = isGold ? "petal gold" : "petal";
-    const size = isGold ? 6 + Math.random() * 5 : 11 + Math.random() * 10;
+    const isSprig = i % 3 === 0;
+    p.className = isSprig ? "petal sprig" : "petal";
+    const size = isSprig ? 34 + Math.random() * 14 : 22 + Math.random() * 12;
+    const rot = (Math.random() > 0.5 ? 1 : -1) * (22 + Math.random() * 34);
     p.style.left = `${Math.random() * 100}%`;
     p.style.setProperty("--size", `${size}px`);
-    p.style.setProperty("--dur", `${3.8 + Math.random() * 3.8}s`);
+    p.style.setProperty("--dur", `${4.2 + Math.random() * 3.8}s`);
     p.style.setProperty("--delay", `${Math.random() * 1.4}s`);
     p.style.setProperty("--drift", `${(Math.random() - 0.5) * 200}px`);
-    p.style.setProperty("--max-op", "0.9");
+    p.style.setProperty("--rot", `${rot}deg`);
+    p.style.setProperty("--max-op", "0.95");
+    p.style.animationIterationCount = "1";
     el.petalsLayer.appendChild(p);
-    setTimeout(() => p.remove(), 9200);
+    setTimeout(() => p.remove(), 10000);
   }
 }
 
@@ -224,11 +229,11 @@ function handleRejectClick() {
     void el.noBtn.offsetWidth;
   }
 
-  // เปลี่ยนข้อความปุ่มและข้อความรอง
+  // เปลี่ยนข้อความปุ่มและข้อความรองให้วนคู่ตรงกันเสมอ
   const msgIdx = (rejectCount - 1) % CONFIG.noMessages.length;
   el.noBtn.textContent = CONFIG.noMessages[msgIdx];
 
-  const subIdx = Math.min(rejectCount - 1, CONFIG.rejectSubtexts.length - 1);
+  const subIdx = (rejectCount - 1) % CONFIG.rejectSubtexts.length;
   el.subtext.textContent = CONFIG.rejectSubtexts[subIdx];
 
   // ขยายปุ่มตกลงทีละนิด (จำกัดไม่ให้ใหญ่จนล้นจอมือถือ)
@@ -336,14 +341,14 @@ async function handleAcceptClick() {
   if (accepted) return;
   accepted = true;
 
-  // ซ่อนปุ่มปฏิเสธทันที และเปลี่ยนเป็นหน้าฉลอง
+  // ซ่อนปุ่มปฏิเสธ เปลี่ยนเป็นหน้าฉลอง และสลับภาพเป็น ผช.ใส่สูทใส่แว่นยื่นดอกลิลลี่
   el.noBtn.style.display = "none";
   el.questionView.hidden = true;
   el.successView.hidden = false;
   el.artFrame.classList.remove("is-shy");
   el.artFrame.classList.add("is-bloom");
   el.keepsakeDate.textContent = formatThaiNow();
-  el.sendStatus.textContent = "กำลังส่งคำตอบให้พี่ภีม...";
+  el.sendStatus.textContent = `กำลังส่งคำตอบให้${CONFIG.fromName}...`;
 
   burstCelebrationPetals(34);
 
@@ -402,4 +407,4 @@ el.copyMsgBtn.addEventListener("click", async () => {
 });
 
 initText();
-spawnAmbientPetals(16);
+spawnAmbientPetals(11);
