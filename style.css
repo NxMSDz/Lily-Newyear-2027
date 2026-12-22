@@ -391,9 +391,17 @@ body {
   transform: translateX(-50%) translateY(0);
 }
 
-/* ===== สลับภาพเป็น ผช.ใส่สูทใส่แว่นยื่นดอกลิลลี่ เมื่อกดตกลง ===== */
-.boy-give-svg {
+/* ===== สลับภาพเป็นไฟล์รูปพร้อมแอนิเมชันเมื่อกดตกลง ===== */
+.accept-photo {
   display: none;
+  width: 100%;
+  height: auto;
+  border-radius: 16px;
+  object-fit: cover;
+}
+
+.art-frame.is-bloom {
+  padding: 8px;
   overflow: hidden;
 }
 
@@ -401,45 +409,18 @@ body {
   display: none;
 }
 
-.art-frame.is-bloom #boyGiveLilySvg {
+.art-frame.is-bloom #acceptPhoto {
   display: block;
-  animation: boyPopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  transform-origin: center bottom;
+  animation:
+    photoPopIn 0.55s cubic-bezier(0.22, 1, 0.36, 1) both,
+    photoGentleFloat 3.4s ease-in-out 0.55s infinite;
 }
 
-.boy-body {
-  transform-box: view-box;
-  transform-origin: 114px 220px;
-  animation: boyBreathe 3.4s ease-in-out infinite;
-}
-
-.boy-head {
-  transform-box: view-box;
-  transform-origin: 114px 130px;
-  animation: boyHeadTilt 4s ease-in-out infinite;
-}
-
-.boy-blush {
-  animation: blushGlow 3.2s ease-in-out infinite;
-}
-
-.offer-group {
-  transform-box: view-box;
-  transform-origin: 150px 164px;
-  animation: boyOfferFlower 2.9s ease-in-out infinite;
-}
-
-.boy-heart {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: heartFloat 3s ease-in-out infinite;
-}
-.boy-heart.h2 { animation-delay: 0.9s; }
-.boy-heart.h3 { animation-delay: 1.7s; }
-
-@keyframes boyPopIn {
+@keyframes photoPopIn {
   from {
     opacity: 0;
-    transform: scale(0.88) translateY(10px);
+    transform: scale(0.9) translateY(10px);
   }
   to {
     opacity: 1;
@@ -447,34 +428,12 @@ body {
   }
 }
 
-@keyframes boyBreathe {
-  0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-2.5px); }
-}
-
-@keyframes boyHeadTilt {
-  0%, 100% { transform: rotate(-1.6deg); }
-  50% { transform: rotate(2deg); }
-}
-
-@keyframes blushGlow {
-  0%, 100% { opacity: 0.42; }
-  50% { opacity: 0.72; }
-}
-
-@keyframes boyOfferFlower {
-  0%, 100% { transform: rotate(-2deg) translate(0, 0); }
-  50% { transform: rotate(2.6deg) translate(3px, -3px); }
-}
-
-@keyframes heartFloat {
+@keyframes photoGentleFloat {
   0%, 100% {
-    transform: translateY(0) scale(0.95);
-    opacity: 0.75;
+    transform: translateY(0) scale(1);
   }
   50% {
-    transform: translateY(-8px) scale(1.12);
-    opacity: 1;
+    transform: translateY(-3px) scale(1.015);
   }
 }
 
