@@ -1,0 +1,386 @@
+/* =====================================================================
+ *  ส่วนตั้งค่าหลัก — แก้ไขข้อความและช่องทางรับแจ้งเตือนได้จากตรงนี้ที่เดียว
+ * ===================================================================== */
+const CONFIG = {
+  fromName: "พี่ภีม",
+  toName: "น้องออม",
+  badge: "NEW YEAR 2027 • LILY OF THE VALLEY",
+  headline: "เป็นแฟนกับพี่นะครับ น้องออม?",
+  subtext:
+    "ปีใหม่นี้ พี่อยากเริ่มต้นเรื่องราวดี ๆ ไปพร้อมกับออม อยากดูแลและอยู่ข้าง ๆ แบบนี้ไปนาน ๆ เลยนะ",
+  yesText: "ตกลงเป็นแฟนกัน 🤍",
+  initialNoText: "ขอคิดดูก่อน",
+
+  // ข้อความบนปุ่มปฏิเสธจะสลับไปเรื่อย ๆ ทุกครั้งที่กดหนี (วนซ้ำไม่สิ้นสุด)
+  noMessages: [
+    "แน่ใจเหรอคะ 🥺",
+    "กดผิดปุ่มหรือเปล่า",
+    "ลองคิดอีกทีนะ",
+    "อีกนิดเดียวนะออม",
+    "ปุ่มนี้กดยากนิดนึงนะ",
+    "ให้โอกาสพี่นะ 🤍",
+    "ไม่ยอมง่าย ๆ หรอก",
+    "กดปุ่มสีชมพูดีกว่านะ"
+  ],
+
+  // ข้อความรองที่ค่อย ๆ เปลี่ยนตามอารมณ์
+  rejectSubtexts: [
+    "ไม่รีบก็ได้นะ แต่พี่แอบหวังคำตอบดี ๆ อยู่น้า",
+    "ดอกลิลลี่ออฟเดอะวัลเลย์แอบเชียร์พี่อยู่ด้วยนะ",
+    "ปุ่มนี้มันขี้อาย เลยชอบหนีไปเรื่อย ๆ ลองกดข้าง ๆ สิ",
+    "ปีใหม่ 2027 นี้ อยากมีออมเป็นคนพิเศษจริง ๆ นะ",
+    "ออมกดหนีกี่ครั้ง พี่ก็ยังรอคำว่าตกลงอยู่นะ 🤍"
+  ],
+
+  // ข้อความหน้าฉลองเมื่อกดตกลง
+  successTitle: "เย้! ขอบคุณที่ตกลงนะ 🤍",
+  successMessage:
+    "สวัสดีปีใหม่ 2027 นะออม ตั้งแต่วันนี้เป็นต้นไป พี่จะตั้งใจดูแลและใส่ใจออมให้ดีที่สุดเหมือนดอกลิลลี่ออฟเดอะวัลเลย์ที่ออมชอบเลย",
+  copyChatTemplate: "ตกลงเป็นแฟนกันแล้วนะ พี่ภีม 🤍 (สวัสดีปีใหม่ 2027!)",
+
+  // ช่องทางแจ้งเตือนคำตอบกลับมาหาคุณ:
+  // เลือกได้: "discord" | "formspree" | "both" | "none"
+  notifyMode: "formspree",
+
+  // วาง URL ของ Formspree เช่น "https://formspree.io/f/xxxxxxxx"
+  formspreeEndpoint: "",
+
+  // วาง URL ของ Discord Webhook (ใช้เมื่อเว็บไม่เปิดซอร์สสาธารณะบน GitHub)
+  discordWebhookUrl: ""
+};
+
+/* =====================================================================
+ *  ส่วนทำงานของหน้าเว็บ
+ * ===================================================================== */
+const el = {
+  badge: document.getElementById("badgeText"),
+  artFrame: document.getElementById("artFrame"),
+  questionView: document.getElementById("questionView"),
+  successView: document.getElementById("successView"),
+  headline: document.getElementById("headline"),
+  subtext: document.getElementById("subtext"),
+  yesBtn: document.getElementById("yesBtn"),
+  noBtn: document.getElementById("noBtn"),
+  successTitle: document.getElementById("successTitle"),
+  successText: document.getElementById("successText"),
+  keepsakePair: document.getElementById("keepsakePair"),
+  keepsakeDate: document.getElementById("keepsakeDate"),
+  sendStatus: document.getElementById("sendStatus"),
+  noteForm: document.getElementById("noteForm"),
+  replyNote: document.getElementById("replyNote"),
+  sendNoteBtn: document.getElementById("sendNoteBtn"),
+  copyMsgBtn: document.getElementById("copyMsgBtn"),
+  petalsLayer: document.getElementById("petals-layer"),
+  toast: document.getElementById("toast")
+};
+
+let rejectCount = 0;
+let yesScale = 1;
+let isFloating = false;
+let accepted = false;
+let toastTimer = null;
+
+function initText() {
+  el.badge.textContent = CONFIG.badge;
+  el.headline.textContent = CONFIG.headline;
+  el.subtext.textContent = CONFIG.subtext;
+  el.yesBtn.textContent = CONFIG.yesText;
+  el.noBtn.textContent = CONFIG.initialNoText;
+  el.successTitle.textContent = CONFIG.successTitle;
+  el.successText.textContent = CONFIG.successMessage;
+  el.keepsakePair.textContent = `${CONFIG.fromName}  🤍  ${CONFIG.toName}`;
+  el.keepsakeDate.textContent = formatThaiNow();
+}
+
+function formatThaiNow() {
+  try {
+    return new Intl.DateTimeFormat("th-TH", {
+      dateStyle: "long",
+      timeStyle: "short"
+    }).format(new Date());
+  } catch {
+    return new Date().toLocaleString("th-TH");
+  }
+}
+
+function showToast(msg) {
+  el.toast.textContent = msg;
+  el.toast.classList.add("show");
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(() => el.toast.classList.remove("show"), 2600);
+}
+
+/* สร้างกลีบดอกไม้และประกายไฟลอยเบา ๆ */
+function spawnAmbientPetals(count = 14) {
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement("span");
+    const isGold = i % 4 === 0;
+    p.className = isGold ? "petal gold" : "petal";
+    const size = isGold ? 5 + Math.random() * 4 : 9 + Math.random() * 8;
+    p.style.left = `${Math.random() * 100}%`;
+    p.style.setProperty("--size", `${size}px`);
+    p.style.setProperty("--dur", `${9 + Math.random() * 8}s`);
+    p.style.setProperty("--delay", `${-Math.random() * 12}s`);
+    p.style.setProperty("--drift", `${(Math.random() - 0.5) * 140}px`);
+    p.style.setProperty("--max-op", `${isGold ? 0.55 : 0.72}`);
+    el.petalsLayer.appendChild(p);
+  }
+}
+
+/* โปรยกลีบดอกลิลลี่ฉลองเมื่อกดตกลง */
+function burstCelebrationPetals(count = 32) {
+  for (let i = 0; i < count; i++) {
+    const p = document.createElement("span");
+    const isGold = i % 3 === 0;
+    p.className = isGold ? "petal gold" : "petal";
+    const size = isGold ? 6 + Math.random() * 5 : 11 + Math.random() * 10;
+    p.style.left = `${Math.random() * 100}%`;
+    p.style.setProperty("--size", `${size}px`);
+    p.style.setProperty("--dur", `${3.8 + Math.random() * 3.8}s`);
+    p.style.setProperty("--delay", `${Math.random() * 1.4}s`);
+    p.style.setProperty("--drift", `${(Math.random() - 0.5) * 200}px`);
+    p.style.setProperty("--max-op", "0.9");
+    el.petalsLayer.appendChild(p);
+    setTimeout(() => p.remove(), 9200);
+  }
+}
+
+/* คำนวณพิกัดสุ่มที่อยู่ในจอ และไม่ทับปุ่มตกลง */
+function pickSafePosition(btnW, btnH, prevX, prevY) {
+  const pad = 16;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const maxX = Math.max(pad, vw - btnW - pad);
+  const maxY = Math.max(pad, vh - btnH - pad);
+
+  const yesRect = el.yesBtn.getBoundingClientRect();
+  const buffer = 22;
+
+  for (let i = 0; i < 60; i++) {
+    const x = pad + Math.random() * (maxX - pad);
+    const y = pad + Math.random() * (maxY - pad);
+
+    const overlapsYes =
+      x < yesRect.right + buffer &&
+      x + btnW > yesRect.left - buffer &&
+      y < yesRect.bottom + buffer &&
+      y + btnH > yesRect.top - buffer;
+
+    const tooClose =
+      prevX !== null && Math.hypot(x - prevX, y - prevY) < Math.min(vw, vh) * 0.2;
+
+    if (!overlapsYes && !tooClose) {
+      return { x, y };
+    }
+  }
+
+  // กรณีจอเล็กมาก ให้เลือกมุมที่ไกลจากปุ่มตกลงที่สุด
+  const corners = [
+    { x: pad, y: pad },
+    { x: maxX, y: pad },
+    { x: pad, y: maxY },
+    { x: maxX, y: maxY }
+  ];
+  corners.sort((a, b) => {
+    const da = Math.hypot(a.x - yesRect.left, a.y - yesRect.top);
+    const db = Math.hypot(b.x - yesRect.left, b.y - yesRect.top);
+    return db - da;
+  });
+  return corners[0];
+}
+
+function handleRejectClick() {
+  if (accepted) return;
+
+  const startRect = el.noBtn.getBoundingClientRect();
+  rejectCount += 1;
+
+  // ย้ายปุ่มออกจากกล่องการ์ดมาอยู่ใต้ body เพื่อให้ position: fixed อิงขอบจอจริง 100%
+  if (!isFloating) {
+    isFloating = true;
+    document.body.appendChild(el.noBtn);
+    el.noBtn.classList.add("is-floating");
+    el.noBtn.style.left = `${startRect.left}px`;
+    el.noBtn.style.top = `${startRect.top}px`;
+    void el.noBtn.offsetWidth;
+  }
+
+  // เปลี่ยนข้อความปุ่มและข้อความรอง
+  const msgIdx = (rejectCount - 1) % CONFIG.noMessages.length;
+  el.noBtn.textContent = CONFIG.noMessages[msgIdx];
+
+  const subIdx = Math.min(rejectCount - 1, CONFIG.rejectSubtexts.length - 1);
+  el.subtext.textContent = CONFIG.rejectSubtexts[subIdx];
+
+  // ขยายปุ่มตกลงทีละนิด (จำกัดไม่ให้ใหญ่จนล้นจอมือถือ)
+  yesScale = Math.min(1.3, 1 + rejectCount * 0.055);
+  el.yesBtn.style.transform = `scale(${yesScale})`;
+
+  // กระตุ้นช่อดอกไม้เขิน ๆ
+  el.artFrame.classList.remove("is-shy");
+  void el.artFrame.offsetWidth;
+  el.artFrame.classList.add("is-shy");
+
+  // วัดขนาดปุ่มใหม่หลังเปลี่ยนข้อความ แล้วสุ่มตำแหน่งปลายทาง
+  const nextRect = el.noBtn.getBoundingClientRect();
+  const { x, y } = pickSafePosition(
+    nextRect.width,
+    nextRect.height,
+    startRect.left,
+    startRect.top
+  );
+
+  requestAnimationFrame(() => {
+    el.noBtn.style.left = `${Math.round(x)}px`;
+    el.noBtn.style.top = `${Math.round(y)}px`;
+  });
+}
+
+/* ถ้าหมุนหน้าจอมือถือ ดึงปุ่มที่ลอยอยู่กลับเข้าขอบจอ */
+window.addEventListener("resize", () => {
+  if (!isFloating || accepted) return;
+  const rect = el.noBtn.getBoundingClientRect();
+  const pad = 16;
+  const clampedX = Math.min(Math.max(pad, rect.left), Math.max(pad, window.innerWidth - rect.width - pad));
+  const clampedY = Math.min(Math.max(pad, rect.top), Math.max(pad, window.innerHeight - rect.height - pad));
+  el.noBtn.style.left = `${Math.round(clampedX)}px`;
+  el.noBtn.style.top = `${Math.round(clampedY)}px`;
+});
+
+/* ส่งแจ้งเตือนคำตอบกลับมาหาคุณ */
+async function sendNotification(note = "", eventType = "accepted") {
+  const mode = CONFIG.notifyMode;
+  if (mode === "none") return { configured: false, ok: false };
+
+  const timestamp = formatThaiNow();
+  const isNoteOnly = eventType === "note";
+  const tasks = [];
+
+  if ((mode === "formspree" || mode === "both") && CONFIG.formspreeEndpoint.trim()) {
+    tasks.push(
+      fetch(CONFIG.formspreeEndpoint.trim(), {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          Accept: "application/json"
+        },
+        body: JSON.stringify({
+          _subject: isNoteOnly
+            ? `ข้อความเพิ่มเติมจาก ${CONFIG.toName}`
+            : `${CONFIG.toName} กดตกลงเป็นแฟนแล้ว!`,
+          event: isNoteOnly ? "follow_up_note" : "accepted",
+          from: CONFIG.fromName,
+          to: CONFIG.toName,
+          answer: "ตกลงเป็นแฟนกัน",
+          reject_clicks_before_yes: rejectCount,
+          note: note || "-",
+          timestamp
+        })
+      }).then((r) => r.ok)
+    );
+  }
+
+  if ((mode === "discord" || mode === "both") && CONFIG.discordWebhookUrl.trim()) {
+    tasks.push(
+      fetch(CONFIG.discordWebhookUrl.trim(), {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          content: isNoteOnly
+            ? `💌 **${CONFIG.toName}** ฝากข้อความเพิ่มเติมถึง **${CONFIG.fromName}**`
+            : `🤍 **${CONFIG.toName}** กดตกลงเป็นแฟนกับ **${CONFIG.fromName}** แล้ว!`,
+          embeds: [
+            {
+              title: isNoteOnly ? "ข้อความจากหน้าเว็บปีใหม่ 2027" : "คำตอบจากหน้าขอเป็นแฟน 2027",
+              color: 0xd97a76,
+              fields: [
+                { name: "คำตอบ", value: "ตกลงเป็นแฟนกัน 🤍", inline: true },
+                { name: "กดปุ่มหนีไปกี่ครั้ง", value: `${rejectCount} ครั้ง`, inline: true },
+                { name: "เวลาที่กด", value: timestamp, inline: false },
+                ...(note ? [{ name: "ข้อความที่น้องฝากไว้", value: note, inline: false }] : [])
+              ]
+            }
+          ]
+        })
+      }).then((r) => r.ok)
+    );
+  }
+
+  if (tasks.length === 0) return { configured: false, ok: false };
+
+  const results = await Promise.allSettled(tasks);
+  const ok = results.some((r) => r.status === "fulfilled" && r.value === true);
+  return { configured: true, ok };
+}
+
+async function handleAcceptClick() {
+  if (accepted) return;
+  accepted = true;
+
+  // ซ่อนปุ่มปฏิเสธทันที และเปลี่ยนเป็นหน้าฉลอง
+  el.noBtn.style.display = "none";
+  el.questionView.hidden = true;
+  el.successView.hidden = false;
+  el.artFrame.classList.remove("is-shy");
+  el.artFrame.classList.add("is-bloom");
+  el.keepsakeDate.textContent = formatThaiNow();
+  el.sendStatus.textContent = "กำลังส่งคำตอบให้พี่ภีม...";
+
+  burstCelebrationPetals(34);
+
+  const result = await sendNotification("", "accepted");
+  if (!result.configured) {
+    el.sendStatus.textContent = "แคปหน้านี้หรือกดคัดลอกข้อความส่งให้พี่ในแชทได้เลยนะ 🤍";
+  } else if (result.ok) {
+    el.sendStatus.textContent = `ส่งคำตอบไปให้${CONFIG.fromName}เรียบร้อยแล้วนะ 🤍`;
+  } else {
+    el.sendStatus.textContent = "กดคัดลอกข้อความส่งบอกพี่ในแชทอีกทางได้นะ 🤍";
+  }
+}
+
+el.yesBtn.addEventListener("click", handleAcceptClick);
+el.noBtn.addEventListener("click", handleRejectClick);
+
+el.noteForm.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const note = el.replyNote.value.trim();
+  if (!note) {
+    showToast("พิมพ์ข้อความสั้น ๆ ก่อนกดส่งนะ");
+    return;
+  }
+
+  el.sendNoteBtn.disabled = true;
+  el.sendNoteBtn.textContent = "กำลังส่ง...";
+  const res = await sendNotification(note, "note");
+  el.sendNoteBtn.disabled = false;
+  el.sendNoteBtn.textContent = "ส่งข้อความเพิ่ม";
+
+  if (res.ok) {
+    el.replyNote.value = "";
+    showToast(`ส่งข้อความถึง${CONFIG.fromName}แล้วนะ`);
+  } else if (!res.configured) {
+    showToast("ยังไม่ได้ใส่ URL แจ้งเตือน — กดคัดลอกส่งในแชทแทนได้นะ");
+  } else {
+    showToast("ส่งไม่สำเร็จ ลองกดคัดลอกข้อความไปส่งในแชทแทนนะ");
+  }
+});
+
+el.copyMsgBtn.addEventListener("click", async () => {
+  const extra = el.replyNote.value.trim();
+  const text = extra ? `${CONFIG.copyChatTemplate}\n${extra}` : CONFIG.copyChatTemplate;
+  try {
+    await navigator.clipboard.writeText(text);
+    showToast("คัดลอกแล้ว วางส่งในแชท IG / LINE ได้เลย");
+  } catch {
+    const tmp = document.createElement("textarea");
+    tmp.value = text;
+    document.body.appendChild(tmp);
+    tmp.select();
+    document.execCommand("copy");
+    tmp.remove();
+    showToast("คัดลอกแล้ว วางส่งในแชทได้เลย");
+  }
+});
+
+initText();
+spawnAmbientPetals(16);

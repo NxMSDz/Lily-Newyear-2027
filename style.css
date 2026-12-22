@@ -1,0 +1,402 @@
+:root {
+  --bg-top: #fbf9f4;
+  --bg-bottom: #e8f0e7;
+  --card: rgba(255, 255, 255, 0.94);
+  --card-border: #e7dfd0;
+  --frame-bg: #f1f6f0;
+  --sage-soft: #e3ece1;
+  --sage-mid: #7d9e83;
+  --sage-deep: #4c6c54;
+  --rose: #d97a76;
+  --rose-dark: #c5625e;
+  --gold: #c9a973;
+  --ink: #2c3530;
+  --muted: #6e7771;
+  --shadow: 0 24px 60px rgba(72, 92, 76, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100dvh;
+  font-family: "Prompt", system-ui, -apple-system, sans-serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at 18% 18%, rgba(255, 255, 255, 0.95) 0%, transparent 45%),
+    radial-gradient(circle at 82% 84%, rgba(223, 236, 222, 0.9) 0%, transparent 48%),
+    linear-gradient(160deg, var(--bg-top) 0%, #f4f6f1 55%, var(--bg-bottom) 100%);
+  overflow-x: hidden;
+  overflow-y: auto;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* เลเยอร์กลีบดอกไม้และประกายไฟ */
+#petals-layer {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 1;
+}
+
+.petal {
+  position: absolute;
+  top: -24px;
+  width: var(--size, 12px);
+  height: calc(var(--size, 12px) * 1.25);
+  background: radial-gradient(circle at 35% 30%, #ffffff 0%, #f2ede3 70%, #e5e8df 100%);
+  border-radius: 60% 40% 65% 35% / 55% 45% 55% 45%;
+  opacity: 0.72;
+  box-shadow: 0 2px 6px rgba(90, 108, 92, 0.08);
+  animation: petalFall var(--dur, 10s) linear var(--delay, 0s) infinite;
+}
+
+.petal.gold {
+  border-radius: 50%;
+  height: var(--size, 7px);
+  background: radial-gradient(circle, #f3ddb0 0%, #d2b278 100%);
+  opacity: 0.65;
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translate3d(0, -10px, 0) rotate(0deg);
+    opacity: 0;
+  }
+  12% {
+    opacity: var(--max-op, 0.75);
+  }
+  88% {
+    opacity: var(--max-op, 0.65);
+  }
+  100% {
+    transform: translate3d(var(--drift, 55px), 108vh, 0) rotate(320deg);
+    opacity: 0;
+  }
+}
+
+.stage {
+  position: relative;
+  z-index: 2;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 20px 16px;
+}
+
+.card {
+  width: 100%;
+  max-width: 440px;
+  background: var(--card);
+  border: 1px solid var(--card-border);
+  border-radius: 28px;
+  padding: 26px 24px 28px;
+  text-align: center;
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(10px);
+  animation: cardEnter 0.65s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes cardEnter {
+  from {
+    opacity: 0;
+    transform: translateY(18px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.pill-badge {
+  display: inline-block;
+  font-family: "Cormorant Garamond", "Prompt", serif;
+  font-size: 0.85rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  color: var(--sage-deep);
+  background: var(--sage-soft);
+  border: 1px solid rgba(125, 158, 131, 0.25);
+  padding: 6px 16px;
+  border-radius: 999px;
+  margin-bottom: 18px;
+}
+
+.art-frame {
+  width: 100%;
+  max-width: 290px;
+  margin: 0 auto 20px;
+  padding: 12px 10px 6px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #f4f8f3 0%, #ebf2ea 100%);
+  border: 1px solid rgba(125, 158, 131, 0.22);
+  box-shadow: inset 0 2px 10px rgba(255, 255, 255, 0.85);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.art-frame.is-bloom {
+  background: linear-gradient(180deg, #fffdf8 0%, #eef5ec 100%);
+  border-color: rgba(201, 169, 115, 0.45);
+  box-shadow: 0 10px 28px rgba(201, 169, 115, 0.22), inset 0 2px 12px rgba(255, 255, 255, 0.9);
+  transform: scale(1.03);
+}
+
+.lily-svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.bouquet-sway {
+  transform-origin: 130px 190px;
+  animation: gentleSway 4.8s ease-in-out infinite;
+}
+
+.art-frame.is-shy .bouquet-sway {
+  animation: shyWiggle 0.45s ease;
+}
+
+.art-frame.is-bloom .bouquet-sway {
+  animation: bloomPulse 2.8s ease-in-out infinite;
+}
+
+@keyframes gentleSway {
+  0%, 100% { transform: rotate(-1.5deg); }
+  50% { transform: rotate(1.6deg); }
+}
+
+@keyframes shyWiggle {
+  0% { transform: rotate(0deg); }
+  25% { transform: rotate(-5deg); }
+  55% { transform: rotate(4deg); }
+  80% { transform: rotate(-2deg); }
+  100% { transform: rotate(0deg); }
+}
+
+@keyframes bloomPulse {
+  0%, 100% { transform: scale(1) rotate(-1deg); }
+  50% { transform: scale(1.04) rotate(1deg); }
+}
+
+.sparkle {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: twinkle 2.8s ease-in-out infinite;
+}
+.s2 { animation-delay: 0.7s; }
+.s3 { animation-delay: 1.4s; }
+.s4 { animation-delay: 2s; }
+
+@keyframes twinkle {
+  0%, 100% { opacity: 0.35; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.22); }
+}
+
+.view[hidden] {
+  display: none;
+}
+
+.headline {
+  font-size: clamp(1.32rem, 4.8vw, 1.62rem);
+  font-weight: 600;
+  line-height: 1.42;
+  color: var(--ink);
+  margin-bottom: 10px;
+}
+
+.success-title {
+  color: var(--sage-deep);
+}
+
+.subtext {
+  font-size: 0.94rem;
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 340px;
+  margin: 0 auto 24px;
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  min-height: 52px;
+}
+
+.btn {
+  appearance: none;
+  border: none;
+  border-radius: 999px;
+  padding: 13px 22px;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 500;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: transform 0.22s cubic-bezier(0.34, 1.56, 0.64, 1),
+              box-shadow 0.22s ease,
+              background 0.22s ease;
+}
+
+.btn:active {
+  transform: scale(0.96);
+}
+
+.btn-yes {
+  background: linear-gradient(135deg, var(--rose) 0%, var(--rose-dark) 100%);
+  color: #ffffff;
+  box-shadow: 0 10px 22px rgba(201, 98, 94, 0.28);
+  z-index: 10;
+}
+
+.btn-yes:hover {
+  box-shadow: 0 14px 26px rgba(201, 98, 94, 0.36);
+}
+
+.btn-no {
+  background: #eff2ee;
+  color: #5b645e;
+  border: 1px solid #d9e0d7;
+  box-shadow: 0 4px 12px rgba(72, 92, 76, 0.08);
+}
+
+/* เมื่อปุ่มปฏิเสธเริ่มหนี จะลอยอิสระทั้งหน้าจอ ไม่ถูกขอบการ์ดตัด */
+.btn-no.is-floating {
+  position: fixed;
+  z-index: 50;
+  margin: 0;
+  white-space: nowrap;
+  padding: 11px 18px;
+  font-size: 0.9rem;
+  transition:
+    left 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    top 0.3s cubic-bezier(0.34, 1.56, 0.64, 1),
+    transform 0.2s ease,
+    background 0.2s ease;
+}
+
+.btn-outline {
+  background: #ffffff;
+  color: var(--sage-deep);
+  border: 1px solid #c9d5c8;
+}
+
+.btn-sm {
+  padding: 10px 16px;
+  font-size: 0.86rem;
+}
+
+/* การ์ดบันทึกวันเริ่มคบ */
+.keepsake {
+  background: linear-gradient(180deg, #fcfaf5 0%, #f3f7f2 100%);
+  border: 1px dashed rgba(173, 152, 114, 0.55);
+  border-radius: 18px;
+  padding: 16px 14px;
+  margin-bottom: 18px;
+}
+
+.keepsake-label {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.78rem;
+  letter-spacing: 0.18em;
+  color: #a68b5b;
+  margin-bottom: 4px;
+}
+
+.keepsake-pair {
+  font-size: 1.05rem;
+  font-weight: 500;
+  color: var(--ink);
+}
+
+.keepsake-date {
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-top: 2px;
+}
+
+.send-status {
+  font-size: 0.8rem;
+  color: var(--sage-deep);
+  margin-top: 8px;
+  min-height: 1.2em;
+}
+
+.note-form {
+  text-align: left;
+  margin-top: 4px;
+}
+
+.note-label {
+  display: block;
+  text-align: center;
+  font-size: 0.86rem;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.note-form textarea {
+  width: 100%;
+  resize: none;
+  border-radius: 14px;
+  border: 1px solid #d9e0d7;
+  background: #fdfcfa;
+  padding: 11px 14px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--ink);
+  outline: none;
+  transition: border-color 0.2s ease;
+}
+
+.note-form textarea:focus {
+  border-color: var(--sage-mid);
+}
+
+.note-actions {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 10px;
+  flex-wrap: wrap;
+}
+
+.toast {
+  position: fixed;
+  left: 50%;
+  bottom: 24px;
+  transform: translateX(-50%) translateY(20px);
+  background: rgba(44, 53, 48, 0.92);
+  color: #ffffff;
+  font-size: 0.85rem;
+  padding: 10px 18px;
+  border-radius: 999px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+  z-index: 100;
+  white-space: nowrap;
+}
+
+.toast.show {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 420px) {
+  .card {
+    padding: 22px 18px 24px;
+    border-radius: 24px;
+  }
+  .btn {
+    padding: 12px 18px;
+    font-size: 0.92rem;
+  }
+}

@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>New Year 2027 — For Aom</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Prompt:wght@300;400;500;600&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="petals-layer" aria-hidden="true"></div>
+
+  <main class="stage">
+    <section class="card" id="mainCard">
+      <div class="pill-badge" id="badgeText">NEW YEAR 2027 • LILY OF THE VALLEY</div>
+
+      <!-- กรอบภาพช่อดอกลิลลี่ออฟเดอะวัลเลย์ (SVG แอนิเมชัน ไม่ต้องโหลดไฟล์รูปแยก) -->
+      <div class="art-frame" id="artFrame">
+        <svg
+          class="lily-svg"
+          id="lilySvg"
+          viewBox="0 0 260 220"
+          role="img"
+          aria-label="ช่อดอกลิลลี่ออฟเดอะวัลเลย์"
+        >
+          <defs>
+            <radialGradient id="haloGrad" cx="50%" cy="46%" r="48%">
+              <stop offset="0%" stop-color="#ffffff" stop-opacity="0.95" />
+              <stop offset="65%" stop-color="#e9f0e7" stop-opacity="0.45" />
+              <stop offset="100%" stop-color="#e9f0e7" stop-opacity="0" />
+            </radialGradient>
+            <linearGradient id="leafLeft" x1="0%" y1="100%" x2="80%" y2="0%">
+              <stop offset="0%" stop-color="#56765f" />
+              <stop offset="55%" stop-color="#7c9f82" />
+              <stop offset="100%" stop-color="#a5bfa5" />
+            </linearGradient>
+            <linearGradient id="leafRight" x1="100%" y1="100%" x2="20%" y2="0%">
+              <stop offset="0%" stop-color="#4e6c56" />
+              <stop offset="55%" stop-color="#729678" />
+              <stop offset="100%" stop-color="#9cb99e" />
+            </linearGradient>
+            <linearGradient id="bellGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+              <stop offset="0%" stop-color="#f3f5ee" />
+              <stop offset="45%" stop-color="#ffffff" />
+              <stop offset="100%" stop-color="#f2ede2" />
+            </linearGradient>
+            <linearGradient id="ribbonGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#f5e6d8" />
+              <stop offset="50%" stop-color="#fffaf3" />
+              <stop offset="100%" stop-color="#dec7ab" />
+            </linearGradient>
+          </defs>
+
+          <circle cx="130" cy="108" r="88" fill="url(#haloGrad)" />
+
+          <!-- ประกายดาวสีทองอ่อน -->
+          <g class="sparkles">
+            <path class="sparkle s1" d="M62 56 L64.5 62 L70.5 64.5 L64.5 67 L62 73 L59.5 67 L53.5 64.5 L59.5 62 Z" fill="#d8b982" />
+            <path class="sparkle s2" d="M204 72 L206 77 L211 79 L206 81 L204 86 L202 81 L197 79 L202 77 Z" fill="#d8b982" />
+            <path class="sparkle s3" d="M188 148 L189.6 152 L193.6 153.6 L189.6 155.2 L188 159.2 L186.4 155.2 L182.4 153.6 L186.4 152 Z" fill="#c9ae7a" />
+            <circle class="sparkle s4" cx="76" cy="142" r="2.2" fill="#d8b982" />
+            <circle class="sparkle s2" cx="128" cy="26" r="2" fill="#d8b982" />
+          </g>
+
+          <g class="bouquet-sway">
+            <!-- ใบไม้กว้างด้านหลัง -->
+            <path d="M126 186 C96 164, 58 122, 68 62 C92 92, 114 134, 129 182 Z" fill="url(#leafLeft)" />
+            <path d="M126 184 C104 148, 86 112, 70 67" fill="none" stroke="#c7d8c5" stroke-width="1" opacity="0.55" />
+
+            <path d="M134 186 C164 166, 200 124, 192 64 C168 96, 146 138, 131 182 Z" fill="url(#leafRight)" />
+            <path d="M134 184 C156 150, 174 114, 189 69" fill="none" stroke="#c7d8c5" stroke-width="1" opacity="0.5" />
+
+            <path d="M130 188 C118 152, 114 102, 126 42 C142 94, 144 146, 130 188 Z" fill="#6f9376" opacity="0.88" />
+
+            <!-- ก้านโค้งซ้าย -->
+            <path d="M128 188 C112 140, 96 90, 84 48 C81 39, 76 34, 68 33" fill="none" stroke="#5c7e62" stroke-width="2.6" stroke-linecap="round" />
+            <path d="M104 108 C92 104, 83 102, 76 105" fill="none" stroke="#66876b" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M96 86 C85 82, 76 80, 69 83" fill="none" stroke="#66876b" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M88 64 C78 60, 70 59, 64 62" fill="none" stroke="#66876b" stroke-width="1.4" stroke-linecap="round" />
+
+            <!-- ก้านโค้งกลาง -->
+            <path d="M130 188 C134 134, 142 82, 152 38 C154 29, 160 25, 169 27" fill="none" stroke="#55775c" stroke-width="2.8" stroke-linecap="round" />
+            <path d="M140 94 C150 92, 158 93, 164 98" fill="none" stroke="#66876b" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M145 70 C155 68, 163 69, 169 74" fill="none" stroke="#66876b" stroke-width="1.4" stroke-linecap="round" />
+            <path d="M150 47 C160 45, 168 46, 174 51" fill="none" stroke="#66876b" stroke-width="1.4" stroke-linecap="round" />
+
+            <!-- ก้านโค้งขวา -->
+            <path d="M132 188 C152 146, 172 110, 186 78 C191 67, 198 63, 206 66" fill="none" stroke="#618468" stroke-width="2.3" stroke-linecap="round" />
+            <path d="M170 112 C180 111, 188 113, 193 118" fill="none" stroke="#66876b" stroke-width="1.3" stroke-linecap="round" />
+            <path d="M180 90 C190 89, 198 92, 202 97" fill="none" stroke="#66876b" stroke-width="1.3" stroke-linecap="round" />
+
+            <!-- ดอกระฆังลิลลี่ออฟเดอะวัลเลย์ (ก้านซ้าย) -->
+            <g transform="translate(76, 105) rotate(12)">
+              <path d="M0 0 C-7 1, -10 8, -9 14 C-6 12, -4 14, 0 12 C4 14, 6 12, 9 14 C10 8, 7 1, 0 0 Z" fill="url(#bellGrad)" stroke="#d9ded3" stroke-width="1" />
+              <circle cx="0" cy="11.5" r="1.4" fill="#dfbe7e" />
+            </g>
+            <g transform="translate(69, 83) rotate(15)">
+              <path d="M0 0 C-6.5 1, -9.5 7.5, -8.5 13 C-5.5 11, -3.5 13, 0 11.2 C3.5 13, 5.5 11, 8.5 13 C9.5 7.5, 6.5 1, 0 0 Z" fill="url(#bellGrad)" stroke="#d9ded3" stroke-width="1" />
+              <circle cx="0" cy="10.8" r="1.3" fill="#dfbe7e" />
+            </g>
+            <g transform="translate(64, 62) rotate(18)">
+              <path d="M0 0 C-5.8 1, -8.5 6.8, -7.6 11.8 C-5 10, -3 11.8, 0 10.2 C3 11.8, 5 10, 7.6 11.8 C8.5 6.8, 5.8 1, 0 0 Z" fill="url(#bellGrad)" stroke="#d9ded3" stroke-width="1" />
+              <circle cx="0" cy="9.8" r="1.1" fill="#dfbe7e" />
+            </g>
+            <g transform="translate(68, 34) rotate(22)">
+              <path d="M0 0 C-4.5 1, -6.5 5.2, -5.8 9 C-3.6 7.8, -2 9, 0 7.8 C2 9, 3.6 7.8, 5.8 9 C6.5 5.2, 4.5 1, 0 0 Z" fill="url(#bellGrad)" stroke="#d9ded3" stroke-width="0.9" />
+            </g>
+
+            <!-- ดอกระฆังลิลลี่ออฟเดอะวัลเลย์ (ก้านกลาง) -->
+            <g transform="translate(164, 98) rotate(-14)">
+              <path d="M0 0 C-7.5 1, -10.8 8.5, -9.8 15 C-6.5 13, -4 15, 0 13 C4 15, 6.5 13, 9.8 15 C10.8 8.5, 7.5 1, 0 0 Z" fill="url(#bellGrad)" stroke="#d9ded3" stroke-width="1" />
+              <circle cx="0" cy="12.5" r="1.4" fill="#dfbe7e" />
+            </g>
+            <g transform="translate(169, 74) rotate(-16)">
+              <path d="M0 0 C-6.8 1, -9.8 7.8, -8.8 13.8 C-5.8 11.8, -3.5 13.8, 0 11.8 C3.5 13.8, 5.8 11.8, 8.8 13.8 C9.8 7.8, 6.8 1, 0 0 Z" fill="url(#bellGrad)" stroke="#d9ded3" stroke-width="1" />
+              <circle cx="0" cy="11.2" r="1.3" fill="#dfbe7e" />
+            </g>
+            <g transform="translate(174, 51) rotate(-18)">
+              <path d="M0 0 C-5.8 1, -8.2 6.8, -7.4 11.6 C-4.8 10, -2.8 11.6, 0 10 C2.8 11.6, 4.8 10, 7.4 11.6 C8.2 6.8, 5.8 1, 0 0 Z" fill="url(#bellGrad)" stroke="#d9ded3" stroke-width="1" />
+            </g>
+            <g transform="translate(169, 28) rotate(-22)">
+              <path d="M0 0 C-4.5 1, -6.4 5.2, -5.6 9 C-3.6 7.8, -2 9, 0 7.8 C2 9, 3.6 7.8, 5.6 9 C6.4 5.2, 4.5 1, 0 0 Z" fill="url(#bellGrad)" stroke="#d9ded3" stroke-width="0.9" />
+            </g>
+
+            <!-- ดอกระฆังลิลลี่ออฟเดอะวัลเลย์ (ก้านขวา) -->
+            <g transform="translate(193, 118) rotate(-16)">
+              <path d="M0 0 C-6.5 1, -9.2 7.2, -8.2 12.8 C-5.5 11, -3.5 12.8, 0 11 C3.5 12.8, 5.5 11, 8.2 12.8 C9.2 7.2, 6.5 1, 0 0 Z" fill="url(#bellGrad)" stroke="#d9ded3" stroke-width="1" />
+              <circle cx="0" cy="10.5" r="1.2" fill="#dfbe7e" />
+            </g>
+            <g transform="translate(202, 97) rotate(-20)">
+              <path d="M0 0 C-5.5 1, -7.8 6.4, -7 11 C-4.6 9.5, -2.8 11, 0 9.4 C2.8 11, 4.6 9.5, 7 11 C7.8 6.4, 5.5 1, 0 0 Z" fill="url(#bellGrad)" stroke="#d9ded3" stroke-width="1" />
+            </g>
+
+            <!-- โบว์ผูกช่อสีงาช้างทองแชมเปญ -->
+            <g transform="translate(130, 174)">
+              <path d="M0 4 C-18 -10, -34 -2, -26 10 C-20 18, -8 10, 0 4 Z" fill="url(#ribbonGrad)" stroke="#d6bea0" stroke-width="1.1" />
+              <path d="M0 4 C18 -10, 34 -2, 26 10 C20 18, 8 10, 0 4 Z" fill="url(#ribbonGrad)" stroke="#d6bea0" stroke-width="1.1" />
+              <path d="M-4 8 L-16 32 L-8 28 L-3 33 L-1 8 Z" fill="url(#ribbonGrad)" stroke="#d6bea0" stroke-width="1" />
+              <path d="M4 8 L16 32 L8 28 L3 33 L1 8 Z" fill="url(#ribbonGrad)" stroke="#d6bea0" stroke-width="1" />
+              <rect x="-6.5" y="-1" width="13" height="10" rx="4.5" fill="#fffaf3" stroke="#d6bea0" stroke-width="1.1" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <!-- หน้าคำถาม -->
+      <div id="questionView" class="view">
+        <h1 id="headline" class="headline"></h1>
+        <p id="subtext" class="subtext"></p>
+
+        <div class="actions" id="actionsArea">
+          <button type="button" id="yesBtn" class="btn btn-yes"></button>
+          <button type="button" id="noBtn" class="btn btn-no"></button>
+        </div>
+      </div>
+
+      <!-- หน้าฉลองเมื่อกดตกลง -->
+      <div id="successView" class="view" hidden>
+        <h1 id="successTitle" class="headline success-title"></h1>
+        <p id="successText" class="subtext"></p>
+
+        <div class="keepsake">
+          <div class="keepsake-label">OUR BEGINNING</div>
+          <div class="keepsake-pair" id="keepsakePair"></div>
+          <div class="keepsake-date" id="keepsakeDate"></div>
+          <div class="send-status" id="sendStatus"></div>
+        </div>
+
+        <form id="noteForm" class="note-form">
+          <label for="replyNote" class="note-label">ฝากข้อความสั้น ๆ ถึงพี่หน่อยได้ไหม 🤍</label>
+          <textarea
+            id="replyNote"
+            rows="2"
+            maxlength="240"
+            placeholder="พิมพ์อะไรก็ได้เลยนะ..."
+          ></textarea>
+          <div class="note-actions">
+            <button type="submit" id="sendNoteBtn" class="btn btn-yes btn-sm">ส่งข้อความเพิ่ม</button>
+            <button type="button" id="copyMsgBtn" class="btn btn-outline btn-sm">คัดลอกไปส่งในแชท</button>
+          </div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="script.js"></script>
+</body>
+</html>
