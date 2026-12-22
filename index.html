@@ -11,6 +11,7 @@
     rel="stylesheet"
   />
   <link rel="stylesheet" href="style.css" />
+  <link rel="preload" as="image" href="suit-boy.jpg" />
 </head>
 <body>
   <div id="petals-layer" aria-hidden="true"></div>
@@ -148,14 +149,13 @@
           </g>
         </svg>
 
-        <!-- ภาพเมื่อกดตกลง: ผช.ใส่สูทใส่แว่นยิ้มยื่นดอกลิลลี่ออฟเดอะวัลเลย์ -->
-        <svg
-          class="lily-svg boy-give-svg"
-          id="boyGiveLilySvg"
-          viewBox="0 0 260 220"
-          role="img"
-          aria-label="ผู้ชายใส่สูทใส่แว่นยิ้มยื่นดอกลิลลี่ออฟเดอะวัลเลย์ให้"
-        >
+        <!-- ภาพเมื่อกดตกลง (ใช้ไฟล์รูปภาพแทน SVG) -->
+        <img
+          src="suit-boy.jpg"
+          alt="ผู้ชายใส่สูทใส่แว่นยื่นช่อดอกลิลลี่ออฟเดอะวัลเลย์"
+          class="accept-photo"
+          id="acceptPhoto"
+        />
           <defs>
             <clipPath id="b-clip">
               <rect x="0" y="0" width="260" height="220" />
