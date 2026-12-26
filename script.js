@@ -106,6 +106,7 @@ let yesScale = 1;
 let isFloating = false;
 let accepted = false;
 let countdownTimer = null;
+let countdownUnlockTimer = null;
 
 function initText() {
   el.badge.textContent = CONFIG.badge;
@@ -146,31 +147,52 @@ function showView(viewToShow) {
  *  นับถอยหลังเข้าสู่ปีใหม่ 2027 ตามเวลาไทย
  * ===================================================================== */
 function updateCountdown() {
-  const targetTime = new Date(CONFIG.newYearDate).getTime();
-  const remaining = Math.max(0, targetTime - Date.now());
+  // CONFIG.newYearDate มี offset +07:00 กำกับไว้ จึงไม่ขึ้นกับ timezone ของอุปกรณ์
+  const targetTime = Date.parse(CONFIG.newYearDate);
+  const now = Date.now();
+  const remaining = Math.max(0, targetTime - now);
+  const isNewYear = now >= targetTime;
 
-  const days = Math.floor(remaining / 86400000);
-  const hours = Math.floor((remaining % 86400000) / 3600000);
-  const minutes = Math.floor((remaining % 3600000) / 60000);
-  const seconds = Math.floor((remaining % 60000) / 1000);
+  // ล็อกปุ่มไว้จนกว่าจะถึงเวลา 00:00:00 วันที่ 1 มกราคม 2027 ในประเทศไทย
+  el.openLetterBtn.disabled = !isNewYear;
+
+  // ปัดขึ้นเพื่อไม่ให้ตัวเลขแสดง 00:00:00:00 ก่อนถึงเวลาเที่ยงคืนจริง
+  const totalSeconds = Math.ceil(remaining / 1000);
+  const days = Math.floor(totalSeconds / 86400);
+  const hours = Math.floor((totalSeconds % 86400) / 3600);
+  const minutes = Math.floor((totalSeconds % 3600) / 60);
+  const seconds = totalSeconds % 60;
 
   el.countDays.textContent = String(days).padStart(2, "0");
   el.countHours.textContent = String(hours).padStart(2, "0");
   el.countMinutes.textContent = String(minutes).padStart(2, "0");
   el.countSeconds.textContent = String(seconds).padStart(2, "0");
 
-  if (remaining <= 0) {
+  if (isNewYear) {
     el.countdownMessage.textContent = "สวัสดีปีใหม่ 2027 นะครับ 🤍";
     if (countdownTimer) {
       clearInterval(countdownTimer);
       countdownTimer = null;
     }
+    if (countdownUnlockTimer) {
+      clearTimeout(countdownUnlockTimer);
+      countdownUnlockTimer = null;
+    }
   }
 }
 
 function startCountdown() {
+  const targetTime = Date.parse(CONFIG.newYearDate);
+
+  // ตรวจทันทีเมื่อเปิดเว็บ และปลดล็อกซ้ำตรงเวลาที่กำหนด
   updateCountdown();
-  if (!countdownTimer) countdownTimer = setInterval(updateCountdown, 1000);
+
+  if (Date.now() < targetTime) {
+    if (!countdownTimer) countdownTimer = setInterval(updateCountdown, 1000);
+    if (!countdownUnlockTimer) {
+      countdownUnlockTimer = setTimeout(updateCountdown, Math.max(0, targetTime - Date.now()));
+    }
+  }
 }
 
 /* =====================================================================
@@ -393,7 +415,15 @@ async function handleAcceptClick() {
 /* =====================================================================
  *  เปลี่ยนหน้าตามลำดับ: นับถอยหลัง → จดหมาย → ขอเป็นแฟน
  * ===================================================================== */
-el.openLetterBtn.addEventListener("click", () => showView(el.letterView));
+el.openLetterBtn.addEventListener("click", () => {
+  // ตรวจซ้ำตอนคลิก เพื่อไม่ให้เปิดจดหมายก่อนเวลาแม้มีการเรียก event เอง
+  if (Date.now() < Date.parse(CONFIG.newYearDate)) {
+    el.openLetterBtn.disabled = true;
+    return;
+  }
+
+  showView(el.letterView);
+});
 el.letterContinueBtn.addEventListener("click", () => showView(el.questionView));
 el.yesBtn.addEventListener("click", handleAcceptClick);
 el.noBtn.addEventListener("click", handleRejectClick);
